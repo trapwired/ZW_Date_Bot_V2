@@ -7,6 +7,10 @@ from workflows.Workflow import Workflow
 
 class DefaultWorkflow(Workflow):
 
+    transitions = [
+        
+    ]
+
     def valid_states(self):
         return [PlayerState.DEFAULT]
 
