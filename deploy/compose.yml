@@ -1,7 +1,7 @@
 # Lives at /srv/apps/zwdatebot/compose.yml on the VPS.
 # NOT shipped automatically (pull-based deploy) — when this file changes, update the
 # server copy by hand. Long polling plus the calendar feed on :8080 (aiohttp in the bot
-# process): no `ports:`, Caddy reaches it over the external `web` network.
+# process): no `ports:`, Caddy reaches it over the external `zwdatebot_front` network.
 #
 # The bot runs on [Database] backend = postgres + dsn =
 # postgresql://zwdatebot:...@postgres:5432/zwdatebot in the server's api_config.ini.
@@ -13,11 +13,11 @@ services:
     container_name: zwdatebot
     restart: unless-stopped
     # default = egress (Telegram long polling); db = internal, postgres only;
-    # web = Caddy reaches the calendar feed at zwdatebot:8080 (never published)
+    # zwdatebot_front = Caddy reaches the calendar feed at zwdatebot:8080 (never published)
     networks:
       - default
       - db
-      - web
+      - zwdatebot_front
     # master plan M3 waves 1-4 (2026-10): NNP, caps, limits, read-only where tolerated
     security_opt:
       - no-new-privileges:true
@@ -75,6 +75,6 @@ networks:
   # unable to reach anything outside the project (handbook 10.3).
   db:
     internal: true
-  # Created by the caddy project; only the feed is reachable on it.
-  web:
+  # Created by DomiCloud (deploy-infra/networks.sh), shared with Caddy only; only the feed is reachable on it.
+  zwdatebot_front:
     external: true
