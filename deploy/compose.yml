@@ -25,6 +25,7 @@ services:
       - ALL
     pids_limit: 128
     mem_limit: 512m
+    cpus: 1.0
     init: true
     env_file: .env
     depends_on:
@@ -53,6 +54,7 @@ services:
       - FOWNER
     pids_limit: 256
     mem_limit: 768m
+    cpus: 1.0
     environment:
       POSTGRES_USER: zwdatebot
       # Set in /srv/apps/zwdatebot/.env (never in this public repo); the same
