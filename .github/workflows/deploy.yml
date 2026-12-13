@@ -173,8 +173,9 @@ jobs:
       # Merged with a PAT, so the push to main starts the deploy (a GITHUB_TOKEN push starts no workflow run).
       - name: Merge patch and minor updates
         if: >-
+          steps.metadata.outputs.package-ecosystem != 'docker' && (
           steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          steps.metadata.outputs.update-type == 'version-update:semver-minor')
         env:
           GH_TOKEN: ${{ secrets.DEPENDABOT_AUTOMERGE_TOKEN }}
           PR_URL: ${{ github.event.pull_request.html_url }}
