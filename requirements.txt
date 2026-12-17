@@ -30,4 +30,4 @@ tzdata==2026.6
 tzlocal==5.4.5
 yarl==1.25.1
 psycopg[binary]==3.3.9
-psycopg-pool==3.3.3
+psycopg-pool==3.3.4
