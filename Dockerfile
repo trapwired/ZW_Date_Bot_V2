@@ -2,7 +2,7 @@
 # the bot process). Internal only: Caddy reaches it over the `web` network, never published.
 # Secrets are bind-mounted at runtime (public repo: nothing sensitive may ever land in
 # this image).
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
